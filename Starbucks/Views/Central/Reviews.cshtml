@@ -1,0 +1,155 @@
+﻿@{
+    ViewBag.Title = "Customer Reviews - StarBucks Coffee Shop";
+}
+
+<!-- Custom Styles for this page -->
+@section styles {
+    <style>
+        /* Reusing custom green styles from _Layout */
+        .starbucks-green-bg {
+            background-color: #006241 !important;
+            color: white;
+        }
+
+        .text-starbucks-green {
+            color: #006241 !important;
+        }
+
+        /* Review Card Styles */
+        .review-card {
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid #006241; /* Green accent border */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+            background-color: #ffffff;
+            height: 100%; /* Ensures uniform height in row */
+        }
+
+            .review-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            }
+
+        .review-author {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .review-rating {
+            color: gold; /* Yellow stars for rating */
+            font-size: 1.2em;
+        }
+
+        .review-date {
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+}
+
+<h1 class="text-center display-4 mb-5 text-starbucks-green">What Our Customers Are Saying</h1>
+
+<div class="row mb-5">
+    <div class="col-md-8 offset-md-2 text-center">
+        <p class="lead text-muted">We love hearing from our community! Check out some of the recent feedback about our coffee and service.</p>
+    </div>
+</div>
+
+<div class="row">
+
+    <!-- Review Card 1 -->
+    <div class="col-lg-4 col-md-6">
+        <div class="review-card">
+            <div class="review-rating mb-2">
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+            </div>
+            <p>"The **Caramel Macchiato** here is absolutely perfect every time. Rich espresso and that beautiful drizzle make my morning complete! Fast service, too."</p>
+            <div class="border-top pt-2">
+                <div class="review-author">Sarah L.</div>
+                <div class="review-date">Frequent Visitor (3 months ago)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Card 2 -->
+    <div class="col-lg-4 col-md-6">
+        <div class="review-card">
+            <div class="review-rating mb-2">
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star-empty"></i>
+            </div>
+            <p>"Great atmosphere for remote work. The **Pike Place Roast** is consistently smooth. Only reason for four stars is the Wi-Fi was slow on Tuesday."</p>
+            <div class="border-top pt-2">
+                <div class="review-author">David K.</div>
+                <div class="review-date">Student (1 week ago)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Card 3 -->
+    <div class="col-lg-4 col-md-6">
+        <div class="review-card">
+            <div class="review-rating mb-2">
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+            </div>
+            <p>"I stopped in for a quick **Butter Croissant** and it was wonderfully flaky and fresh. The staff was friendly and the shop was spotless. Five stars!"</p>
+            <div class="border-top pt-2">
+                <div class="review-author">Jessica M.</div>
+                <div class="review-date">First-Time Customer (2 days ago)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Card 4 -->
+    <div class="col-lg-4 col-md-6">
+        <div class="review-card">
+            <div class="review-rating mb-2">
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+            </div>
+            <p>"Highly recommend the seasonal drinks! The service is quick even during the morning rush. My favorite coffee shop in the area, hands down."</p>
+            <div class="border-top pt-2">
+                <div class="review-author">Mark T.</div>
+                <div class="review-date">Local Resident (1 month ago)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Card 5 -->
+    <div class="col-lg-4 col-md-6">
+        <div class="review-card">
+            <div class="review-rating mb-2">
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+                <i class="glyphicon glyphicon-star"></i>
+            </div>
+            <p>"The **Mocha** is rich and chocolatey, perfectly mixed. I always order ahead on the app and it's always ready when I arrive."</p>
+            <div class="border-top pt-2">
+                <div class="review-author">Amelia R.</div>
+                <div class="review-date">Commuter (5 days ago)</div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,99 @@
+﻿@model Starbucks.Models.ContactMessage
+
+@{
+    ViewBag.Title = "Contact Us - StarBucks Coffee Shop";
+}
+
+@section styles {
+    <style>
+        /* Reusing custom green styles from _Layout */
+        .starbucks-green-bg {
+            background-color: #006241 !important;
+            color: white;
+        }
+
+        .text-starbucks-green {
+            color: #006241 !important;
+        }
+
+        /* Form Styling */
+        .contact-card {
+            border: 1px solid #e0e0e0;
+            border-top: 5px solid #006241; /* Green accent border */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            padding: 30px;
+            background-color: #ffffff;
+        }
+
+        .form-control:focus {
+            border-color: #006241;
+            box-shadow: 0 0 0 0.2rem rgba(0, 98, 65, 0.25);
+        }
+    </style>
+}
+
+<div class="container">
+    <div class="row">
+
+        <div class="col-md-8 offset-md-2 text-center mb-5">
+            <h1 class="display-4 text-starbucks-green">Get In Touch</h1>
+            <p class="lead text-muted">We'd love to hear from you! Please fill out the form below for any inquiries or feedback.</p>
+        </div>
+
+        <div class="col-lg-6 offset-lg-3">
+            <div class="contact-card">
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success" role="alert">
+                        @TempData["SuccessMessage"]
+                    </div>
+                }
+
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @TempData["ErrorMessage"]
+                    </div>
+                }
+
+                @using (Html.BeginForm("Contact", "Central", FormMethod.Post, new { role = "form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(model => model.Name)
+                        @Html.TextBoxFor(model => model.Name, new { @class = "form-control", placeholder = "Your Full Name" })
+                        @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(model => model.Email)
+                        @Html.TextBoxFor(model => model.Email, new { @class = "form-control", placeholder = "your.email@example.com" })
+                        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(model => model.Subject)
+                        @Html.TextBoxFor(model => model.Subject, new { @class = "form-control", placeholder = "Subject of Inquiry" })
+                        @Html.ValidationMessageFor(model => model.Subject, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-4">
+                        @Html.LabelFor(model => model.Message)
+                        @Html.TextAreaFor(model => model.Message, new { @class = "form-control", rows = 5, placeholder = "Type your message here..." })
+                        @Html.ValidationMessageFor(model => model.Message, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-lg starbucks-green-bg w-100">
+                            Send Message
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+﻿@{
+    ViewBag.Title = "About Us - StarBucks Coffee Shop";
+}
+
+@section styles {
+    <style>
+        /* Reusing custom green styles from _Layout */
+        .starbucks-green-bg {
+            background-color: #006241 !important;
+            color: white;
+        }
+
+        .text-starbucks-green {
+            color: #006241 !important;
+        }
+
+        /* Hero Section Styling */
+        .about-hero {
+            /* NOTE: Replace 'coffee_beans_bg.jpg' with a background image path in your project */
+            background: linear-gradient(rgba(0, 98, 65, 0.8), rgba(0, 98, 65, 0.8)), url('~/Images/coffee_beans_bg.jpg') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 80px 0;
+            border-radius: 10px;
+            margin-bottom: 50px;
+        }
+
+        /* Section Cards */
+        .about-card {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+            .about-card:hover {
+                transform: translateY(-5px);
+            }
+    </style>
+}
+
+<div class="container">
+
+    <div class="about-hero text-center">
+        <h1 class="display-3 font-weight-bold mb-3">Our Story: Brewing Since Day One</h1>
+        <p class="lead w-75 mx-auto">
+            From a single store in Seattle, our mission has been simple: to inspire and nurture the human spirit – one person, one cup and one neighborhood at a time.
+        </p>
+    </div>
+
+    <div class="row text-center mb-5">
+
+        <div class="col-md-4 mb-4">
+            <div class="card about-card p-4">
+                <div class="card-body">
+                    <i class="glyphicon glyphicon-certificate text-starbucks-green" style="font-size: 3em;"></i>
+                    <h4 class="card-title mt-3 font-weight-bold text-starbucks-green">Our Mission</h4>
+                    <p class="card-text text-muted">
+                        To serve the highest quality, ethically sourced coffee and create a warm, inviting community space.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card about-card p-4">
+                <div class="card-body">
+                    <i class="glyphicon glyphicon-leaf text-starbucks-green" style="font-size: 3em;"></i>
+                    <h4 class="card-title mt-3 font-weight-bold text-starbucks-green">Ethical Sourcing</h4>
+                    <p class="card-text text-muted">
+                        We are committed to buying and serving the highest quality arabica coffee, ethically sourced and roasted with care.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card about-card p-4">
+                <div class="card-body">
+                    <i class="glyphicon glyphicon-home text-starbucks-green" style="font-size: 3em;"></i>
+                    <h4 class="card-title mt-3 font-weight-bold text-starbucks-green">The Third Place</h4>
+                    <p class="card-text text-muted">
+                        We strive to be the "Third Place" – a comfortable meeting ground between home and work for all our guests.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row align-items-center mb-5 border-top pt-5">
+        <div class="col-md-6">
+            <h2 class="text-starbucks-green mb-3">The People Behind the Cup</h2>
+            <p class="lead">
+                Our Baristas (or 'partners' as we call them) are the heart of the Starbucks experience. They are passionate coffee experts, dedicated to crafting the perfect drink for you.
+            </p>
+            <p class="text-muted">
+                Every partner shares a commitment to quality and service, ensuring that your daily visit is more than just a transaction—it's an experience. We invest in our partners with leading benefits and career opportunities.
+            </p>
+            <a href="#" class="btn btn-lg starbucks-green-bg mt-3">Join Our Team</a>
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="~/Content/Images/smilingbarista.png" alt="A smiling barista preparing coffee" class="img-fluid rounded shadow-lg">
+        </div>
+    </div>
+
+    <div class="row align-items-center flex-row-reverse mb-5 border-top pt-5">
+        <div class="col-md-6">
+            <h2 class="text-starbucks-green mb-3">Commitment to the Planet</h2>
+            <p class="lead">
+                Sustainability is not an option—it’s our responsibility. We are always working on ways to reduce our environmental footprint.
+            </p>
+            <p class="text-muted">
+                This includes minimizing waste, water conservation efforts, and our long-standing goal of using 100% ethically sourced coffee through C.A.F.E. Practices.
+            </p>
+            
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="~/Content/Images/farm.png" alt="A coffee plant on a sustainable farm" class="img-fluid rounded shadow-lg">
+        </div>
+    </div>
+
+</div>
+
+

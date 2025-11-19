@@ -1,0 +1,111 @@
+﻿@{
+    // The Layout file will automatically use "StarBucks Coffee Shop" if no title is set.
+    // We set the specific title here.
+    ViewBag.Title = "Welcome Home - StarBucks Coffee Shop";
+}
+
+@section styles {
+    <style>
+        /* This CSS ensures all cards within the featured-products container have the same height */
+        /* It applies to desktop/tablet views (col-md-4) */
+        @@media (min-width: 992px) {
+            .featured-products {
+                display: flex
+                flex-wrap: wrap; /* Allows the columns to wrap if necessary */
+            }
+
+                .featured-products > [class*='col-'] {
+                    display: flex; /* Makes the column itself a flex container */
+                    flex-direction: column; /* Stacks content vertically */
+                }
+
+                .featured-products .card {
+                    flex: 1 0 100%; /* Makes the card expand to fill the available height */
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .featured-products .card-body {
+                    /* Ensures the card-body expands/shrinks to push the button to the bottom */
+                    flex-grow: 1;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between; /* Pushes the button (last element) to the bottom */
+                }
+        }
+
+        /* NEW: Set a consistent height for all card images and ensure they cover the area */
+        .card-img-top {
+            height: 200px; /* Adjust this value as needed */
+            object-fit: cover; /* Ensures images cover the area without distortion */
+            width: 100%; /* Make sure it takes full width of its container */
+        }
+    </style>
+}
+
+<!-- Hero Section: High-impact welcome with StarBucks Green background --><div class="jumbotron text-center starbucks-green-bg p-5 mb-5 shadow-lg">
+    <!-- STARBUCKS LOGO (Image replacement) --><img src="@Url.Content("~/Content/Images/Starbuckslogo.jpg")"
+                                                    alt="StarBucks Coffee Shop Logo"
+                                                    class="mb-4"
+                                                    style="width: 150px; height: 100px; display: block; margin: 0 auto;" />
+    <!-- END LOGO --><h1 class="display-3 font-weight-bold mb-3">Your Daily Dose of Delight</h1>
+    <p class="lead">Crafted from the finest beans, ethically sourced, and roasted for perfection. Find your favorite moment, every day.</p>
+    <hr class="my-4 border-light">
+
+    <!-- Primary Call-to-Action --><p>Ready for your favorite coffee? Order ahead for quick pickup!</p>
+    <a class="btn btn-starbucks btn-lg" href="@Url.Action("Shop", "Central")" role="button">
+        ORDER AHEAD &nbsp; <i class="glyphicon glyphicon-arrow-right"></i>
+    </a>
+</div>
+
+<!-- Featured Products Section --><div class="row text-center mb-5 featured-products">
+    <div class="col-md-4">
+        <h2 class="text-success">Seasonal Sensation</h2>
+        <div class="card shadow-sm">
+            <!-- Placeholder for a seasonal drink image --><img src="@Url.Content("~/Content/Images/pumpkinspice.jpeg")" class="card-img-top" alt="Seasonal Drink" />
+            <div class="card-body">
+                <div>
+                    <h5 class="card-title">Iced Caramel Macchiato</h5>
+                    <p class="card-text text-muted">A perfect blend of espresso, vanilla syrup, and milk, topped with rich caramel drizzle.</p>
+                </div>
+                <a href="@Url.Action("Shop", "Central")" class="btn btn-outline-success mt-3">View Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <h2 class="text-success">Freshly Baked</h2>
+        <div class="card shadow-sm">
+            <!-- Placeholder for a bakery item image --><img src="@Url.Content("~/Content/Images/croissant1.png")" class="card-img-top" alt="Pastry" />
+            <div class="card-body">
+                <div>
+                    <h5 class="card-title">Butter Croissant</h5>
+                    <p class="card-text text-muted">Flaky, buttery, and baked fresh every morning. The ideal companion to any brew.</p>
+                </div>
+                <a href="@Url.Action("Shop", "Central")" class="btn btn-outline-success mt-3">View Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <h2 class="text-success">Whole Bean Coffee</h2>
+        <div class="card shadow-sm">
+            <!-- Placeholder for whole bean coffee image --><img src="@Url.Content("~/Content/Images/coffeebeanscoffee.jpg")" class="card-img-top" alt="Coffee Beans" />
+            <div class="card-body">
+                <div>
+                    <h5 class="card-title">Pike Place Roast</h5>
+                    <p class="card-text text-muted">Smooth, well-rounded medium roast with subtle notes of cocoa and toasted nuts.</p>
+                </div>
+                <a href="@Url.Action("Shop", "Central")" class="btn btn-outline-success mt-3">Shop Beans</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Rewards Promotion Banner --><div class="row mb-5">
+    <div class="col-12 p-4 text-center starbucks-green-bg">
+        <h3>Share Your StarBucks Experience.</h3>
+        <p>Your feedback is the most important ingredient in the perfect cup. Tell us about your visit and help us craft better moments for the entire community.</p>
+        <a class="btn btn-warning btn-lg" href="@Url.Action("Reviews", "Central")" role="button">
+            Join Rewards Today
+        </a>
+    </div>
+</div>

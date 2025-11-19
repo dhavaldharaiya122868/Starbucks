@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - StarBucks Coffee Shop</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <!-- FIX: This line allows views (like Shop.cshtml) to inject custom styles into the head -->
+    @RenderSection("styles", required: false)
+
+    <!-- CUSTOM STARBUCKS GREEN STYLE -->
+    <style>
+        .navbar-starbucks-green {
+            background-color: #006241 !important; /* Deep Starbucks Green */
+        }
+
+            .navbar-starbucks-green .nav-link,
+            .navbar-starbucks-green .navbar-brand {
+                color: #ffffff !important; /* White text for contrast */
+                font-weight: 600;
+            }
+
+                .navbar-starbucks-green .nav-link:hover {
+                    color: #d1e7c5 !important; /* Light green hover effect */
+                }
+        /* Custom styles for the Home page hero/CTA elements */
+        .starbucks-green-bg {
+            background-color: #006244;
+            color: white;
+            border-radius: 0.5rem;
+        }
+
+        .btn-starbucks {
+            background-color: #00704A; /* Slightly lighter primary green */
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+            .btn-starbucks:hover {
+                background-color: #008056;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark navbar-starbucks-green">
+        <div class="container">
+            <!-- 1. Brand Name: Linked to the Central Controller and Home action -->
+            @Html.ActionLink("StarBucks Coffee Shop", "Home", "Central", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <!-- 2. Navigation Links: All links now point to the Central Controller -->
+                    <li>@Html.ActionLink("Home", "Home", "Central", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Shop", "Shop", "Central", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Reviews", "Reviews", "Central", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("About", "About", "Central", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Central", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - StarBucks Coffee Shop. Crafted with care.</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

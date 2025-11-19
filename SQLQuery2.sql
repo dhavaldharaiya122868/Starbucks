@@ -1,0 +1,6 @@
+﻿CREATE TABLE tbl_Bills (
+    BillID INT PRIMARY KEY IDENTITY(1,1),
+    BillDate DATETIME NOT NULL DEFAULT GETDATE(),
+    BillTotal DECIMAL(10, 2) NOT NULL,
+    BillStatus NVARCHAR(50) NOT NULL DEFAULT 'Completed'
+);
